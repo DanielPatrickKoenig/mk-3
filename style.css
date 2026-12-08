@@ -5,10 +5,7 @@
 body {
   font-family: antique-olive,sans-serif;
 }
-#carton-container {
-  position: relative;
-}
-#cartonApp, #overlay, #cartonApp canvas{
+#cartonApp, #overlay, #cartonApp canvas, #carton-container{
   width: 25rem !important;
   height: 35rem !important;
   position: absolute;
@@ -17,6 +14,11 @@ body {
   bottom: 0;
   right: 0;
   touch-action: pan-y;
+}
+
+#carton-container {
+  position: relative;
+  /* top: 300vh; */
 }
 
 #overlay {
@@ -266,20 +268,19 @@ body {
 }
 
 #pointerImage img {
-  width: 10vw;
-  min-width: 7.14rem;
+  width: 6rem;
   /* opacity: 1; */
   transform: translate(-50%, -50%);
 }
 
 #pointerImage{
   position: absolute;
-  left: 50vw;
-  top: 87.75vh;
+  left: 50%;
+  bottom: 12%;
   width: 0;
   height: 0;
   pointer-events: none;
-  opacity: 0;
+  opacity: 1;
 }
 
 .marker .marker-conent .close {

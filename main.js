@@ -47,8 +47,10 @@ appElement.querySelector('canvas').addEventListener("touchmove", move);
 appElement.querySelector('canvas').addEventListener("touchend", up);
 window.addEventListener("touchend", up);
 
-document.querySelector("#pointerImage").innerHTML = `<img alt="pointer" src="${ENGINE.resorcesRoot}Hand_03.svg" />`;
-document.querySelector("#pointerImage").style.transform = `translateX(-${testScene.testCon.rotation}px)`;
+document.querySelector("#pointerImage").innerHTML = `<img alt="pointer" src="https://cdn.sanity.io/images/5dqbssss/production-v4/d8916f9fc7f203220a7fa13548286ac93efbd9fa-57x41.svg" />`;
+// document.querySelector("#pointerImage").style.transform = `translateX(-${testScene.testCon.rotation}px)`;
+
+const pointerRotationOffset = testScene.testCon.rotation;
 
 const scaleFactor = .38;
 
@@ -122,7 +124,7 @@ function movePointerImage(duration = 1){
             if (didDrag) {
                 return;
             }
-            document.querySelector("#pointerImage").style.marginLeft = `${pos.x}px`;
+            document.querySelector("#pointerImage").style.marginLeft = `${pos.x - pointerRotationOffset}px`;
             testScene.testCon.rotation = pos.x;
         },
         onComplete: () => {
@@ -133,7 +135,7 @@ function movePointerImage(duration = 1){
                     if (didDrag) {
                         return;
                     }
-                    document.querySelector("#pointerImage").style.marginLeft = `${pos.x}px`;
+                    document.querySelector("#pointerImage").style.marginLeft = `${pos.x - pointerRotationOffset}px`;
                     testScene.testCon.rotation = pos.x;
                 },
             })
@@ -183,7 +185,7 @@ const observer = new IntersectionObserver(
 );
 
 
-// observer.observe(document.querySelector("#pointerImage img"));
+observer.observe(document.querySelector("#pointerImage img"));
 
 PymManager.getInstance().pymOnIncomingMessage((message)=>{
     if (message === "rotate"){

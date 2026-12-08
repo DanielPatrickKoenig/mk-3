@@ -14,7 +14,9 @@ export default class TestController extends ENGINE.BaseController{
         const mat = ENGINE.basicColorMaterial('cc0000');
         // const box = this.environment.createBox({ type: ENGINE.ShapeTypes.BOX, position: {x: 0, y: 0, z: -5}, size: { x: 2, y: 2, z: 2 }, material: mat });
 
-        this.model = new ENGINE.CustomMeshController({ environment: this.environment }, `${ENGINE.resorcesRoot}MilkCarton.glb`);
+        const pathToCarton = ENGINE.getParameterByName('use_local_assets') === '1' ? `${ENGINE.resorcesRoot}MilkCarton.glb` : 'https://cdn.sanity.io/files/5dqbssss/production-v4/a7c63860a93a3bd5ecd3f78b91512891215f7c07.glb';
+
+        this.model = new ENGINE.CustomMeshController({ environment: this.environment }, pathToCarton);
 
         this.rotation = 250;
 
